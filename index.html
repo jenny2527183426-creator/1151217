@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f1e7">
-  <meta name="description" content="從墨西哥的燭光遊行到菲律賓的巨型燈籠，翻開世界各地有趣的聖誕節活動。">
-  <title>聖誕環遊誌｜世界各地的冬日歡慶</title>
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="走進冬日裡最溫暖的節日，認識聖誕節的故事、傳統與象徵。">
+  <title>冬日聖誕｜一場關於分享與祝福的旅程</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f6f1e7;
-      --ink: #20342c;
-      --muted: #6f766b;
-      --pine: #284b3c;
-      --red: #bd5844;
-      --gold: #d7a94b;
+      color-scheme: dark;
+      --pine: #10251f;
+      --pine-light: #19382e;
+      --cream: #f5eedf;
+      --muted: #c5c6b8;
+      --gold: #e6c982;
+      --red: #c76d5d;
       --serif: Georgia, "Noto Serif TC", "Songti TC", serif;
       --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
@@ -25,308 +25,198 @@
 
     body {
       margin: 0;
-      overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 86% 13%, rgba(218, 183, 117, .17), transparent 25rem),
-        var(--paper);
-      color: var(--ink);
+        radial-gradient(ellipse at 50% 4%, rgba(57, 91, 69, .42), transparent 48rem),
+        var(--pine);
+      color: var(--cream);
       font-family: var(--sans);
+      overflow-x: hidden;
     }
 
     body::before {
       position: fixed;
       z-index: -1;
       inset: 0;
-      background-image: radial-gradient(rgba(32, 52, 44, .12) .65px, transparent .65px);
-      background-size: 7px 7px;
+      background-image: radial-gradient(1px 1px at 20% 30%, #fff8df 98%, transparent),
+        radial-gradient(1px 1px at 70% 20%, #fff8df 98%, transparent),
+        radial-gradient(1.5px 1.5px at 85% 68%, #fff8df 98%, transparent),
+        radial-gradient(1px 1px at 35% 78%, #fff8df 98%, transparent);
+      background-size: 230px 210px, 310px 280px, 390px 320px, 270px 350px;
       content: "";
-      opacity: .2;
+      opacity: .48;
       pointer-events: none;
     }
 
     a { color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
 
     .topbar {
-      width: min(1160px, calc(100% - 64px));
-      min-height: 82px;
+      width: min(1120px, calc(100% - 48px));
       margin: 0 auto;
+      padding: 28px 0;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(32, 52, 44, .16);
+      align-items: center;
+      border-bottom: 1px solid rgba(245, 238, 223, .14);
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--pine);
-      font-size: .79rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-decoration: none;
+      color: var(--gold);
+      font-size: .82rem;
+      letter-spacing: .14em;
     }
 
-    .brand-mark {
-      display: grid;
-      width: 31px;
-      height: 31px;
-      place-items: center;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      color: var(--red);
-      font-size: 1rem;
-    }
+    .brand-mark { font-size: 1.25rem; }
 
-    nav {
+    .topbar nav {
       display: flex;
-      gap: 28px;
+      gap: 30px;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .82rem;
     }
 
-    nav a { text-decoration: none; }
-    nav a:hover, nav a:focus-visible { color: var(--red); }
+    .topbar nav a {
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .topbar nav a:hover { color: var(--gold); }
 
     .hero {
-      width: min(1160px, calc(100% - 64px));
-      min-height: 510px;
-      margin: 0 auto;
-      padding: 72px 0 62px;
+      position: relative;
+      min-height: 560px;
+      padding: 104px 24px 96px;
       display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      align-items: center;
-      gap: 54px;
+      place-items: center;
+      text-align: center;
+      isolation: isolate;
     }
 
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(570px, 90vw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -48%);
+      border: 1px solid rgba(230, 201, 130, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(230, 201, 130, .025), 0 0 0 86px rgba(230, 201, 130, .02);
+      content: "";
+    }
+
+    .hero-content { max-width: 720px; }
+
     .eyebrow {
-      color: var(--red);
-      font-size: .71rem;
-      font-weight: 700;
-      letter-spacing: .22em;
+      color: var(--gold);
+      font-size: .76rem;
+      letter-spacing: .28em;
       text-transform: uppercase;
     }
 
+    h1, h2, h3, p { margin-top: 0; }
+
     h1 {
-      max-width: 650px;
-      margin: 17px 0 20px;
+      margin: 22px 0 18px;
       font-family: var(--serif);
-      font-size: clamp(3.2rem, 7vw, 6.2rem);
+      font-size: clamp(3.2rem, 9vw, 6.7rem);
       font-weight: 400;
-      letter-spacing: .08em;
+      letter-spacing: .12em;
       line-height: 1.16;
     }
 
-    h1 span {
-      display: block;
-      color: var(--red);
-      font-size: .52em;
-      letter-spacing: .16em;
-    }
-
-    .hero-copy {
-      max-width: 440px;
-      margin-bottom: 26px;
+    .hero p {
+      max-width: 490px;
+      margin: 0 auto;
       color: var(--muted);
-      font-size: .95rem;
+      font-size: 1rem;
       line-height: 2;
+      letter-spacing: .04em;
     }
 
     .hero-link {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--gold);
-      color: var(--pine);
+      margin-top: 34px;
+      color: var(--gold);
       font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .08em;
+      letter-spacing: .12em;
       text-decoration: none;
     }
 
-    .hero-link span { transition: transform .2s ease; }
+    .hero-link span {
+      transition: transform .2s ease;
+    }
+
     .hero-link:hover span { transform: translateY(4px); }
 
-    .hero-art {
-      position: relative;
-      min-height: 350px;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-    }
-
-    .hero-art::before {
-      position: absolute;
-      z-index: -1;
-      width: min(340px, 72vw);
-      aspect-ratio: 1;
-      border: 1px solid rgba(189, 88, 68, .25);
-      border-radius: 50%;
-      box-shadow: 0 0 0 22px rgba(215, 169, 75, .1), 0 0 0 48px rgba(215, 169, 75, .07);
-      content: "";
-    }
-
-    .postcard {
-      position: relative;
-      width: min(335px, 82%);
-      aspect-ratio: .86;
-      padding: 15px;
-      transform: rotate(4deg);
-      border: 1px solid rgba(32, 52, 44, .14);
-      background: #fffaf0;
-      box-shadow: 0 24px 56px rgba(50, 44, 30, .18);
-    }
-
-    .postcard-scene {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 33%, rgba(255, 227, 151, .92) 0 8%, transparent 8.5%),
-        linear-gradient(160deg, transparent 0 53%, rgba(189, 88, 68, .92) 53.2% 100%),
-        linear-gradient(25deg, #274a3d 0 48%, #315c49 48.2% 100%);
-      color: #fff5dc;
-    }
-
-    .postcard-star {
-      margin: 20px 0 6px;
-      color: #f7d276;
-      font-size: 3.2rem;
-      text-shadow: 0 0 24px rgba(255, 224, 139, .5);
-    }
-
-    .postcard-snow {
-      width: 100%;
-      color: rgba(255, 248, 224, .8);
-      font-size: 1rem;
-      letter-spacing: 1.35em;
-      text-align: center;
-    }
-
-    .postcard-caption {
-      margin: 16px 0 0;
-      font-family: var(--serif);
-      font-size: 1rem;
-      letter-spacing: .13em;
-    }
-
-    .postcard-stamp {
-      position: absolute;
-      top: 28px;
-      right: 27px;
-      padding: 7px 5px;
-      border: 1px solid rgba(255, 245, 220, .7);
-      color: rgba(255, 245, 220, .9);
-      font-size: .53rem;
-      letter-spacing: .08em;
-      transform: rotate(8deg);
-    }
-
-    .art-note {
-      position: absolute;
-      right: 2%;
-      bottom: 8%;
-      padding: 10px 14px;
-      border: 1px solid rgba(32, 52, 44, .12);
-      background: var(--paper);
-      color: var(--pine);
-      font-family: var(--serif);
-      font-size: .85rem;
-      letter-spacing: .08em;
-      transform: rotate(-5deg);
-    }
-
     .intro {
-      width: min(700px, calc(100% - 48px));
+      width: min(650px, calc(100% - 48px));
       margin: 0 auto;
-      padding: 25px 0 70px;
+      padding: 0 0 54px;
       color: var(--muted);
-      font-size: .91rem;
-      line-height: 2;
       text-align: center;
+      line-height: 2;
     }
 
-    .intro strong { color: var(--ink); }
+    .intro strong { color: var(--cream); font-weight: 500; }
 
-    .destinations {
-      padding: 78px 0 100px;
-      background: var(--pine);
-      color: var(--paper);
+    .cards-section {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 30px 0 112px;
     }
-
-    .section-inner { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
 
     .section-heading {
       margin-bottom: 42px;
       text-align: center;
     }
 
-    .section-heading .eyebrow { color: #e4c67f; }
-
     .section-heading h2 {
-      margin: 13px 0 10px;
+      margin: 14px 0 10px;
       font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(2rem, 4vw, 2.8rem);
       font-weight: 400;
-      letter-spacing: .09em;
+      letter-spacing: .08em;
     }
 
     .section-heading p {
       margin-bottom: 0;
-      color: rgba(246, 241, 231, .7);
-      font-size: .83rem;
+      color: var(--muted);
+      font-size: .88rem;
     }
 
     .card-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      perspective: 1400px;
+      perspective: 1200px;
     }
-
-    .destination-card {
-      min-height: 380px;
-      perspective: 1100px;
-      transition: transform .28s ease;
-    }
-
-    .destination-card:hover { transform: translateY(-7px) rotateX(2deg); }
 
     .flip-card {
-      width: 100%;
-      height: 100%;
-      min-height: 380px;
-      padding: 0;
-      border: 0;
-      border-radius: 5px;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .flip-card:focus-visible {
-      outline: 3px solid #e4c67f;
-      outline-offset: 5px;
+      min-height: 370px;
+      perspective: 1000px;
+      outline: none;
     }
 
     .card-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 380px;
+      min-height: 370px;
       transform-style: preserve-3d;
-      transition: transform .72s cubic-bezier(.2, .75, .25, 1);
+      transition: transform .75s cubic-bezier(.2, .75, .25, 1);
     }
 
-    .flip-card.is-flipped .card-inner { transform: rotateY(180deg); }
+    .flip-card:hover .card-inner,
+    .flip-card:focus-visible .card-inner,
+    .flip-card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
 
     .card-face {
       position: absolute;
@@ -334,195 +224,136 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 25px;
+      padding: 30px;
       overflow: hidden;
-      border: 1px solid rgba(230, 201, 130, .34);
-      border-radius: 5px;
-      background: linear-gradient(145deg, #365b49, #1d3b30);
-      box-shadow: 0 18px 40px rgba(7, 18, 15, .2);
+      border: 1px solid rgba(230, 201, 130, .24);
+      border-radius: 4px;
+      background: linear-gradient(145deg, rgba(39, 67, 54, .97), rgba(20, 43, 35, .98));
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .2);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
 
     .card-face::after {
       position: absolute;
-      right: -60px;
-      bottom: -78px;
+      right: -52px;
+      bottom: -72px;
       width: 180px;
       height: 180px;
-      border: 1px solid rgba(230, 201, 130, .24);
+      border: 1px solid rgba(230, 201, 130, .18);
       border-radius: 50%;
-      box-shadow: 0 0 0 17px rgba(230, 201, 130, .045), 0 0 0 37px rgba(230, 201, 130, .03);
+      box-shadow: 0 0 0 16px rgba(230, 201, 130, .035), 0 0 0 34px rgba(230, 201, 130, .025);
       content: "";
       pointer-events: none;
     }
 
     .card-back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #fff8e9, #e8ddc4);
-      color: var(--ink);
+      background: linear-gradient(145deg, #eee4cc, #d9cba9);
+      color: #23392e;
     }
 
-    .card-back::after { border-color: rgba(32, 52, 44, .2); }
+    .card-back::after { border-color: rgba(32, 57, 45, .2); }
 
     .card-topline {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #e4c67f;
-      font-size: .64rem;
-      font-weight: 700;
-      letter-spacing: .16em;
+      color: var(--gold);
+      font-size: .72rem;
+      letter-spacing: .17em;
     }
 
-    .card-back .card-topline { color: #8d7240; }
+    .card-back .card-topline { color: #7a6742; }
 
-    .card-art {
-      position: relative;
-      min-height: 145px;
-      margin: 20px 0;
+    .card-icon {
       display: grid;
+      width: 90px;
+      height: 90px;
+      margin: 24px 0;
       place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(230, 201, 130, .3);
-      background:
-        radial-gradient(circle at 50% 46%, rgba(230, 201, 130, .13), transparent 43%),
-        rgba(13, 35, 27, .32);
-    }
-
-    .card-art::before, .card-art::after {
-      position: absolute;
-      width: 145px;
-      height: 145px;
-      border: 1px solid rgba(230, 201, 130, .15);
+      border: 1px solid rgba(230, 201, 130, .38);
       border-radius: 50%;
-      content: "";
+      font-size: 2.5rem;
     }
 
-    .card-art::after { width: 105px; height: 105px; }
+    .card-back .card-icon { border-color: rgba(32, 57, 45, .28); }
 
-    .card-art span {
-      z-index: 1;
-      font-size: 3.6rem;
-      filter: drop-shadow(0 8px 13px rgba(0, 0, 0, .22));
-      transform: translateY(-2px);
-    }
-
-    .card-back .card-art {
-      min-height: 105px;
-      margin: 17px 0;
-      border-color: rgba(32, 52, 44, .2);
-      background: rgba(255, 255, 255, .26);
-    }
-
-    .card-back .card-art::before, .card-back .card-art::after { border-color: rgba(32, 52, 44, .13); }
-    .card-back .card-art span { font-size: 2.8rem; }
-
-    .card-face .card-title {
-      display: block;
-      margin-bottom: 8px;
+    .card-face h3 {
+      margin-bottom: 10px;
       font-family: var(--serif);
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       font-weight: 400;
-      letter-spacing: .05em;
+      letter-spacing: .06em;
     }
 
-    .card-face .card-description {
-      display: block;
-      max-width: 295px;
+    .card-face p {
+      max-width: 270px;
       margin-bottom: 0;
-      color: rgba(246, 241, 231, .78);
-      font-size: .8rem;
-      line-height: 1.85;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.9;
     }
 
-    .card-back .card-description { color: #526055; }
-
-    .card-detail {
-      display: block;
-      margin-top: 9px;
-      color: #7a6742;
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .05em;
-      line-height: 1.7;
-    }
+    .card-back p { color: #46564a; }
 
     .flip-hint {
-      margin-top: 18px;
-      color: #e4c67f;
-      font-size: .68rem;
+      margin-top: 24px;
+      color: var(--gold);
+      font-size: .72rem;
       letter-spacing: .12em;
     }
 
-    .card-back .flip-hint { color: #8d7240; }
+    .card-back .flip-hint { color: #7a6742; }
 
-    .closing {
+    .quote {
       padding: 78px 24px 84px;
+      border-top: 1px solid rgba(245, 238, 223, .12);
+      background: rgba(7, 18, 15, .28);
       text-align: center;
     }
 
-    .closing .eyebrow { margin-bottom: 14px; }
-
-    .closing blockquote {
+    .quote blockquote {
       max-width: 720px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
       font-family: var(--serif);
-      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-weight: 400;
       line-height: 1.8;
-      letter-spacing: .04em;
+      letter-spacing: .05em;
     }
 
-    .closing p {
+    .quote p {
       margin-bottom: 0;
-      color: var(--muted);
-      font-size: .73rem;
-      letter-spacing: .14em;
+      color: var(--gold);
+      font-size: .75rem;
+      letter-spacing: .18em;
     }
 
     footer {
-      padding: 22px 24px;
-      border-top: 1px solid rgba(32, 52, 44, .14);
-      color: var(--muted);
-      font-size: .69rem;
+      padding: 24px;
+      color: rgba(197, 198, 184, .72);
+      font-size: .72rem;
       letter-spacing: .08em;
       text-align: center;
     }
 
-    @media (max-width: 850px) {
-      .hero { gap: 24px; }
-      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 760px) {
+      .topbar { width: min(100% - 36px, 1120px); }
+      .topbar nav { gap: 16px; }
+      .hero { min-height: 490px; padding-top: 78px; }
+      .card-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; gap: 18px; }
+      .cards-section { padding-bottom: 80px; }
+      .card-face, .card-inner { min-height: 340px; }
     }
 
-    @media (max-width: 620px) {
-      .topbar, .hero, .section-inner { width: min(100% - 40px, 520px); }
-      .topbar { min-height: 72px; }
-      nav { gap: 14px; font-size: .7rem; }
-      .brand { gap: 7px; font-size: .68rem; letter-spacing: .08em; }
-      .brand-mark { width: 27px; height: 27px; }
-      .hero {
-        min-height: 0;
-        padding: 66px 0 48px;
-        grid-template-columns: 1fr;
-        gap: 26px;
-        text-align: center;
-      }
-      .hero-copy { margin-right: auto; margin-left: auto; }
-      .hero-art { min-height: 310px; }
-      .postcard { width: min(270px, 76%); }
-      .intro { padding-bottom: 54px; }
-      .destinations { padding: 64px 0 76px; }
-      .section-heading { margin-bottom: 30px; }
-      .card-grid { max-width: 440px; margin: 0 auto; grid-template-columns: 1fr; gap: 17px; }
-      .destination-card, .flip-card, .card-inner { min-height: 355px; }
-      .card-face { padding: 24px; }
-      .card-art { min-height: 132px; }
-    }
-
-    @media (max-width: 390px) {
-      .topbar { width: calc(100% - 28px); }
-      nav { gap: 10px; font-size: .65rem; }
-      .brand { font-size: .62rem; }
+    @media (max-width: 460px) {
+      .topbar { align-items: flex-start; }
+      .brand { font-size: .7rem; }
+      .topbar nav { gap: 12px; font-size: .72rem; }
+      .hero { min-height: 450px; }
+      .hero p { font-size: .9rem; }
+      .intro { font-size: .92rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -537,259 +368,129 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="聖誕環遊誌首頁">
+    <a class="brand" href="#" aria-label="冬日聖誕首頁">
       <span class="brand-mark" aria-hidden="true">✳</span>
-      <span>聖誕環遊誌・WINTER POST</span>
+      <span>冬日聖誕・節日誌</span>
     </a>
     <nav aria-label="主要導覽">
-      <a href="#journey">節慶地圖</a>
-      <a href="#greetings">冬日祝福</a>
+      <a href="#story">節日故事</a>
+      <a href="#traditions">聖誕時光</a>
+      <a href="#wish">冬日祝福</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <div class="eyebrow">A little christmas around the world</div>
-        <h1 id="page-title">聖誕環遊誌<span>世界的冬日派對</span></h1>
-        <p class="hero-copy">
-          有人提著燭光唱著祝福，有人追逐會送禮物的小精靈。
-          跟著這本冬日小誌，看看世界各地如何把聖誕節過得閃閃發亮。
-        </p>
-        <a class="hero-link" href="#journey">出發探索六種聖誕風景 <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="postcard">
-          <div class="postcard-scene">
-            <span class="postcard-stamp">NORTH<br>POLE<br>✉</span>
-            <span class="postcard-snow">✦　·　✧</span>
-            <span class="postcard-star">✳</span>
-            <span class="postcard-snow">·　✧　·</span>
-            <p class="postcard-caption">GREETINGS FROM WINTER</p>
-          </div>
-        </div>
-        <span class="art-note">下一站，聖誕節！</span>
+    <section class="hero" id="story">
+      <div class="hero-content">
+        <div class="eyebrow">A season of wonder &amp; warmth</div>
+        <h1>聖誕節</h1>
+        <p>當冬夜亮起一盞盞燈火，<br>世界也多了一個分享溫暖的理由。</p>
+        <a class="hero-link" href="#traditions">展開冬日旅程 <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
     <p class="intro">
-      聖誕節雖然落在同一個季節，慶祝方式卻各有在地風景。
-      <strong>點擊卡片翻面</strong>，一起發現墨西哥、菲律賓到澳洲的節日趣事。
+      每年 <strong>12 月 25 日</strong>，許多人以歡聚、音樂與祝福迎接聖誕節。
+      它源自基督教紀念耶穌誕生的節日，也逐漸成為跨越地域的冬日慶典，
+      提醒人們珍惜相聚，並把善意送給身邊的人。
     </p>
 
-    <section class="destinations" id="journey" aria-labelledby="journey-title">
-      <div class="section-inner">
-        <div class="section-heading">
-          <div class="eyebrow">Six places, six festive traditions</div>
-          <h2 id="journey-title">翻開世界的聖誕風景</h2>
-          <p>點一下卡片，揭開每個地方的節慶小故事。</p>
-        </div>
+    <section class="cards-section" id="traditions">
+      <div class="section-heading">
+        <div class="eyebrow">Little things, lasting memories</div>
+        <h2>翻開聖誕的故事</h2>
+        <p>將滑鼠移到卡片上，或使用鍵盤聚焦，探索節日裡的小小心意。</p>
+      </div>
 
-        <div class="card-grid">
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="墨西哥：查看 Las Posadas 活動介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>01 / MEXICO</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🕯️</span></span>
-                    <span>
-                      <span class="card-title">提燈尋客棧</span>
-                      <span class="card-description">燭光隊伍走上街頭，沿路唱歌、敲門，重現一段尋找落腳處的旅程。</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>LAS POSADAS</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🎊</span></span>
-                    <span>
-                      <span class="card-title">九晚的歡聚</span>
-                      <span class="card-description">墨西哥許多社區在 12 月 16 至 24 日舉行 Las Posadas。遊行後，親友常以點心、歌曲和敲破彩色 piñata 的歡樂時光作結。</span>
-                      <span class="card-detail">節日線索：燭光遊行・社區派對</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
+      <div class="card-grid">
+        <article class="flip-card" tabindex="0" role="button" aria-label="聖誕樹卡片，聚焦或點擊翻面">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div>
+                <div class="card-topline"><span>01 / SYMBOL</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">🎄</div>
+                <h3>常青的祝願</h3>
+                <p>一棵掛滿燈飾的樹，為漫長冬夜添上一抹綠意。</p>
+              </div>
+              <span class="flip-hint">翻開卡片　↗</span>
+            </div>
+            <div class="card-face card-back">
+              <div>
+                <div class="card-topline"><span>THE CHRISTMAS TREE</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">✨</div>
+                <h3>生命與希望</h3>
+                <p>常綠的枝葉象徵生命力。人們以星星、燈串與飾物妝點樹梢，也把對新一年的期待掛在其中。</p>
+              </div>
+              <span class="flip-hint">願希望常在　✧</span>
+            </div>
+          </div>
+        </article>
 
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="日本：查看聖誕炸雞傳統介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>02 / JAPAN</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🍗</span></span>
-                    <span>
-                      <span class="card-title">聖誕炸雞派對</span>
-                      <span class="card-description">香噴噴的炸雞桶成為不少家庭的節日餐桌主角，記得提早預訂！</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>CHRISTMAS CHICKEN</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🎄</span></span>
-                    <span>
-                      <span class="card-title">炸雞也有節日感</span>
-                      <span class="card-description">1970 年代的廣告推廣，讓炸雞逐漸成為日本流行的聖誕餐點選擇。許多人會預訂分享桶，但每個家庭的過節方式都不一樣。</span>
-                      <span class="card-detail">節日線索：分享餐・預約取餐</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
+        <article class="flip-card" tabindex="0" role="button" aria-label="交換禮物卡片，聚焦或點擊翻面">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div>
+                <div class="card-topline"><span>02 / TRADITION</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">🎁</div>
+                <h3>心意的交換</h3>
+                <p>拆開禮物的那一刻，最珍貴的是藏在裡面的心意。</p>
+              </div>
+              <span class="flip-hint">翻開卡片　↗</span>
+            </div>
+            <div class="card-face card-back">
+              <div>
+                <div class="card-topline"><span>GIVING WITH LOVE</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">💌</div>
+                <h3>分享喜悅</h3>
+                <p>交換禮物不必昂貴，一張親手寫的卡片、一頓晚餐，或一句真誠的問候，都能成為暖心的節日記憶。</p>
+              </div>
+              <span class="flip-hint">把溫暖送出去　✧</span>
+            </div>
+          </div>
+        </article>
 
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="瑞典：查看聖露西亞節介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>03 / SWEDEN</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🕯️</span></span>
-                    <span>
-                      <span class="card-title">冬夜的燭光遊行</span>
-                      <span class="card-description">白衣歌者頭戴燭冠，在冬日清晨唱起歌曲，為北歐點亮一束光。</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>SAINT LUCIA'S DAY</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🎶</span></span>
-                    <span>
-                      <span class="card-title">十二月十三日</span>
-                      <span class="card-description">瑞典的聖露西亞節以歌唱遊行迎接冬日。隊伍常穿白袍、手持蠟燭，也會分享番紅花麵包 lussekatter 與熱飲。</span>
-                      <span class="card-detail">節日線索：燭光・合唱・番紅花麵包</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
-
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="冰島：查看聖誕小夥子傳說介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>04 / ICELAND</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🥾</span></span>
-                    <span>
-                      <span class="card-title">窗邊的鞋子</span>
-                      <span class="card-description">聖誕前的夜晚，把鞋子放在窗台，等十三位古怪訪客來敲門。</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>THE YULE LADS</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🎅</span></span>
-                    <span>
-                      <span class="card-title">十三位聖誕小夥子</span>
-                      <span class="card-description">冰島傳說中的 Yule Lads 會在聖誕前十三晚輪流來訪。孩子把鞋放在窗台：乖孩子可能收到小禮物，調皮的則可能得到一顆馬鈴薯。</span>
-                      <span class="card-detail">節日線索：十三個夜晚・窗台小驚喜</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
-
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="菲律賓：查看巨型燈籠節介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>05 / PHILIPPINES</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🏮</span></span>
-                    <span>
-                      <span class="card-title">點亮巨型星燈</span>
-                      <span class="card-description">色彩繽紛的燈籠在夜色中閃爍，把整座城變成星光舞台。</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>GIANT LANTERN FESTIVAL</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🌟</span></span>
-                    <span>
-                      <span class="card-title">聖誕星星大集合</span>
-                      <span class="card-description">菲律賓邦板牙省的聖費爾南多以巨型燈籠節聞名。參賽隊伍製作大型 parol 星形燈籠，讓燈光與圖案在夜裡輪番登場。</span>
-                      <span class="card-detail">節日線索：parol 星燈・燈籠競賽</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
-
-          <article class="destination-card">
-            <button class="flip-card" type="button" aria-label="澳洲：查看夏日聖誕介紹" aria-pressed="false">
-              <span class="card-inner">
-                <span class="card-face card-front">
-                  <span>
-                    <span class="card-topline"><span>06 / AUSTRALIA</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🏄</span></span>
-                    <span>
-                      <span class="card-title">海邊的聖誕日</span>
-                      <span class="card-description">北半球圍著暖爐時，南半球的人們可能正準備去海邊玩水。</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">翻開活動小故事　↗</span>
-                </span>
-                <span class="card-face card-back" aria-hidden="true">
-                  <span>
-                    <span class="card-topline"><span>SUMMER CHRISTMAS</span><span>✦</span></span>
-                    <span class="card-art" aria-hidden="true"><span>🦐</span></span>
-                    <span>
-                      <span class="card-title">沙灘、烤肉與陽光</span>
-                      <span class="card-description">澳洲的聖誕節落在夏季，不少人選擇戶外聚餐、海邊野餐或烤肉。有人玩水、有人留在家裡，都是自己的夏日節日風景。</span>
-                      <span class="card-detail">節日線索：夏日戶外・親友野餐</span>
-                    </span>
-                  </span>
-                  <span class="flip-hint">返回卡片正面　↻</span>
-                </span>
-              </span>
-            </button>
-          </article>
-        </div>
+        <article class="flip-card" tabindex="0" role="button" aria-label="聖誕餐桌卡片，聚焦或點擊翻面">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div>
+                <div class="card-topline"><span>03 / TOGETHER</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">🕯️</div>
+                <h3>圍桌的時光</h3>
+                <p>燭光、佳餚與熟悉的笑聲，讓團聚成為冬天的風景。</p>
+              </div>
+              <span class="flip-hint">翻開卡片　↗</span>
+            </div>
+            <div class="card-face card-back">
+              <div>
+                <div class="card-topline"><span>GATHER AROUND</span><span>✦</span></div>
+                <div class="card-icon" aria-hidden="true">🍊</div>
+                <h3>一起就是節日</h3>
+                <p>不同地方有不同的聖誕餐桌與習俗。無論分享火雞、甜點或一杯熱飲，重要的是和在乎的人好好相聚。</p>
+              </div>
+              <span class="flip-hint">珍惜此刻相伴　✧</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="closing" id="greetings">
-      <div class="eyebrow">Wherever you celebrate</div>
-      <blockquote>「世界很大，讓我們用不同的方式，<br>分享同一份歡聚的心意。」</blockquote>
-      <p>MERRY CHRISTMAS &amp; HAPPY HOLIDAYS</p>
+    <section class="quote" id="wish">
+      <blockquote>「願這個冬天，你所珍惜的人都在身旁，<br>而你的心裡一直有光。」</blockquote>
+      <p>MERRY CHRISTMAS &amp; HAPPY NEW YEAR</p>
     </section>
   </main>
 
-  <footer>聖誕環遊誌　・　願每一段旅程，都帶回一份溫暖。</footer>
+  <footer>願每一份善意，都成為冬日裡的一盞燈。</footer>
   <script>
     document.querySelectorAll(".flip-card").forEach((card) => {
       card.addEventListener("click", () => {
-        const isFlipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-pressed", String(isFlipped));
-        card.querySelector(".card-front").setAttribute("aria-hidden", String(isFlipped));
-        card.querySelector(".card-back").setAttribute("aria-hidden", String(!isFlipped));
-        card.setAttribute(
-          "aria-label",
-          isFlipped
-            ? `${card.getAttribute("aria-label").split("：")[0]}：返回卡片封面`
-            : `${card.getAttribute("aria-label").split("：")[0]}：查看活動介紹`
-        );
+        card.classList.toggle("is-flipped");
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          card.classList.toggle("is-flipped");
+        }
       });
     });
   </script>
