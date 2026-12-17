@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251f">
-  <meta name="description" content="走進冬日裡最溫暖的節日，認識聖誕節的故事、傳統與象徵。">
-  <title>冬日聖誕｜一場關於分享與祝福的旅程</title>
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="認識 Copilot SDK in VS Code AI 助理的功能，以及如何維護專案檔案與網站。">
+  <title>一起做好專案｜AI 助理使用指南</title>
   <style>
     :root {
       color-scheme: dark;
-      --pine: #10251f;
-      --pine-light: #19382e;
-      --cream: #f5eedf;
-      --muted: #c5c6b8;
-      --gold: #e6c982;
-      --red: #c76d5d;
+      --ink: #101a22;
+      --ink-soft: #172630;
+      --panel: #1c3038;
+      --paper: #f4f0e7;
+      --paper-deep: #e7e0d1;
+      --text: #f4f0e7;
+      --muted: #aab8b6;
+      --accent: #9ce0c2;
+      --accent-dark: #315d50;
+      --line: rgba(224, 240, 231, .16);
       --serif: Georgia, "Noto Serif TC", "Songti TC", serif;
       --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
@@ -24,199 +28,130 @@
     html { scroll-behavior: smooth; }
 
     body {
+      min-width: 320px;
+      min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 50% 4%, rgba(57, 91, 69, .42), transparent 48rem),
-        var(--pine);
-      color: var(--cream);
+        radial-gradient(ellipse at 50% 35%, rgba(52, 94, 82, .28), transparent 42rem),
+        var(--ink);
+      color: var(--text);
       font-family: var(--sans);
-      overflow-x: hidden;
     }
 
-    body::before {
-      position: fixed;
-      z-index: -1;
-      inset: 0;
-      background-image: radial-gradient(1px 1px at 20% 30%, #fff8df 98%, transparent),
-        radial-gradient(1px 1px at 70% 20%, #fff8df 98%, transparent),
-        radial-gradient(1.5px 1.5px at 85% 68%, #fff8df 98%, transparent),
-        radial-gradient(1px 1px at 35% 78%, #fff8df 98%, transparent);
-      background-size: 230px 210px, 310px 280px, 390px 320px, 270px 350px;
-      content: "";
-      opacity: .48;
-      pointer-events: none;
-    }
-
+    button, a { font: inherit; }
+    button { color: inherit; }
     a { color: inherit; }
 
     .topbar {
       width: min(1120px, calc(100% - 48px));
+      min-height: 82px;
       margin: 0 auto;
-      padding: 28px 0;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(245, 238, 223, .14);
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: var(--gold);
-      font-size: .82rem;
-      letter-spacing: .14em;
-    }
-
-    .brand-mark { font-size: 1.25rem; }
-
-    .topbar nav {
-      display: flex;
-      gap: 30px;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .topbar nav a {
+      gap: 11px;
+      color: var(--accent);
+      font-size: .85rem;
+      letter-spacing: .08em;
       text-decoration: none;
-      transition: color .2s ease;
     }
 
-    .topbar nav a:hover { color: var(--gold); }
-
-    .hero {
-      position: relative;
-      min-height: 560px;
-      padding: 104px 24px 96px;
+    .brand-mark {
       display: grid;
+      width: 34px;
+      height: 34px;
       place-items: center;
-      text-align: center;
-      isolation: isolate;
-    }
-
-    .hero::before {
-      position: absolute;
-      z-index: -1;
-      top: 50%;
-      left: 50%;
-      width: min(570px, 90vw);
-      aspect-ratio: 1;
-      transform: translate(-50%, -48%);
-      border: 1px solid rgba(230, 201, 130, .13);
+      border: 1px solid rgba(156, 224, 194, .4);
       border-radius: 50%;
-      box-shadow: 0 0 0 42px rgba(230, 201, 130, .025), 0 0 0 86px rgba(230, 201, 130, .02);
-      content: "";
+      font-size: 1.1rem;
     }
 
-    .hero-content { max-width: 720px; }
+    .topbar-note {
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .08em;
+    }
+
+    main {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 42px;
+    }
+
+    .intro {
+      margin: 0 auto 34px;
+      text-align: center;
+    }
 
     .eyebrow {
-      color: var(--gold);
-      font-size: .76rem;
-      letter-spacing: .28em;
+      color: var(--accent);
+      font-size: .72rem;
+      letter-spacing: .24em;
       text-transform: uppercase;
     }
 
     h1, h2, h3, p { margin-top: 0; }
 
     h1 {
-      margin: 22px 0 18px;
+      margin: 14px 0 12px;
       font-family: var(--serif);
-      font-size: clamp(3.2rem, 9vw, 6.7rem);
-      font-weight: 400;
-      letter-spacing: .12em;
-      line-height: 1.16;
-    }
-
-    .hero p {
-      max-width: 490px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 2;
-      letter-spacing: .04em;
-    }
-
-    .hero-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 34px;
-      color: var(--gold);
-      font-size: .8rem;
-      letter-spacing: .12em;
-      text-decoration: none;
-    }
-
-    .hero-link span {
-      transition: transform .2s ease;
-    }
-
-    .hero-link:hover span { transform: translateY(4px); }
-
-    .intro {
-      width: min(650px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 0 0 54px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 2;
-    }
-
-    .intro strong { color: var(--cream); font-weight: 500; }
-
-    .cards-section {
-      width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 30px 0 112px;
-    }
-
-    .section-heading {
-      margin-bottom: 42px;
-      text-align: center;
-    }
-
-    .section-heading h2 {
-      margin: 14px 0 10px;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
       font-weight: 400;
       letter-spacing: .08em;
     }
 
-    .section-heading p {
+    .intro p {
       margin-bottom: 0;
       color: var(--muted);
-      font-size: .88rem;
+      font-size: .92rem;
+      line-height: 1.9;
     }
 
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      perspective: 1200px;
+    .book {
+      position: relative;
+      padding: 25px 0 22px;
     }
 
-    .flip-card {
-      min-height: 370px;
-      perspective: 1000px;
+    .book::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(840px, 100%);
+      transform: translateX(-50%);
+      border: 1px solid rgba(156, 224, 194, .08);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page-card {
+      position: relative;
+      z-index: 1;
+      width: min(740px, 100%);
+      min-height: 410px;
+      margin: 0 auto;
+      perspective: 1400px;
+      cursor: pointer;
       outline: none;
     }
 
+    .page-card[hidden] { display: none; }
+
     .card-inner {
       position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 370px;
+      min-height: 410px;
       transform-style: preserve-3d;
-      transition: transform .75s cubic-bezier(.2, .75, .25, 1);
+      transition: transform .72s cubic-bezier(.2, .75, .25, 1);
     }
 
-    .flip-card:hover .card-inner,
-    .flip-card:focus-visible .card-inner,
-    .flip-card.is-flipped .card-inner {
-      transform: rotateY(180deg);
-    }
+    .page-card.is-flipped .card-inner { transform: rotateY(180deg); }
 
     .card-face {
       position: absolute;
@@ -224,275 +159,481 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 30px;
+      padding: clamp(25px, 5vw, 48px);
       overflow: hidden;
-      border: 1px solid rgba(230, 201, 130, .24);
-      border-radius: 4px;
-      background: linear-gradient(145deg, rgba(39, 67, 54, .97), rgba(20, 43, 35, .98));
-      box-shadow: 0 22px 50px rgba(0, 0, 0, .2);
+      border: 1px solid rgba(156, 224, 194, .3);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(47, 76, 77, .97), rgba(25, 44, 52, .99));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
 
     .card-face::after {
       position: absolute;
-      right: -52px;
-      bottom: -72px;
-      width: 180px;
-      height: 180px;
-      border: 1px solid rgba(230, 201, 130, .18);
+      right: -80px;
+      bottom: -100px;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(156, 224, 194, .19);
       border-radius: 50%;
-      box-shadow: 0 0 0 16px rgba(230, 201, 130, .035), 0 0 0 34px rgba(230, 201, 130, .025);
+      box-shadow: 0 0 0 22px rgba(156, 224, 194, .035), 0 0 0 48px rgba(156, 224, 194, .025);
       content: "";
       pointer-events: none;
     }
 
     .card-back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #eee4cc, #d9cba9);
-      color: #23392e;
+      border-color: rgba(49, 93, 80, .24);
+      background: linear-gradient(145deg, var(--paper), var(--paper-deep));
+      color: #20342f;
     }
 
-    .card-back::after { border-color: rgba(32, 57, 45, .2); }
+    .card-back::after { border-color: rgba(49, 93, 80, .2); }
 
     .card-topline {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--gold);
+      color: var(--accent);
       font-size: .72rem;
-      letter-spacing: .17em;
+      letter-spacing: .16em;
     }
 
-    .card-back .card-topline { color: #7a6742; }
+    .card-back .card-topline { color: var(--accent-dark); }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: auto 0;
+      padding: 20px 0;
+    }
 
     .card-icon {
       display: grid;
-      width: 90px;
-      height: 90px;
-      margin: 24px 0;
+      width: 74px;
+      height: 74px;
+      margin-bottom: 24px;
       place-items: center;
-      border: 1px solid rgba(230, 201, 130, .38);
+      border: 1px solid rgba(156, 224, 194, .4);
       border-radius: 50%;
-      font-size: 2.5rem;
+      font-size: 2rem;
     }
 
-    .card-back .card-icon { border-color: rgba(32, 57, 45, .28); }
+    .card-back .card-icon { border-color: rgba(49, 93, 80, .32); }
 
-    .card-face h3 {
-      margin-bottom: 10px;
+    .card-face h2 {
+      margin: 0 0 14px;
       font-family: var(--serif);
-      font-size: 1.7rem;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
       font-weight: 400;
       letter-spacing: .06em;
     }
 
     .card-face p {
-      max-width: 270px;
+      max-width: 540px;
       margin-bottom: 0;
-      color: var(--muted);
-      font-size: .86rem;
-      line-height: 1.9;
+      color: #c4d0ca;
+      font-size: .94rem;
+      line-height: 2;
     }
 
-    .card-back p { color: #46564a; }
+    .card-back p { color: #52635b; }
+
+    .card-back ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      color: #40544b;
+      font-size: .92rem;
+      line-height: 1.8;
+      list-style: none;
+    }
+
+    .card-back li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .card-back li::before {
+      position: absolute;
+      left: 0;
+      color: var(--accent-dark);
+      content: "✳";
+    }
 
     .flip-hint {
-      margin-top: 24px;
-      color: var(--gold);
+      position: relative;
+      z-index: 1;
+      align-self: flex-end;
+      color: var(--accent);
+      font-size: .74rem;
+      letter-spacing: .1em;
+    }
+
+    .card-back .flip-hint { color: var(--accent-dark); }
+
+    .page-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(740px, 100%);
+      margin: 28px auto 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .control-button {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 0 17px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--text);
+      cursor: pointer;
+      font-size: .8rem;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .control-button:hover:not(:disabled),
+    .control-button:focus-visible {
+      border-color: var(--accent);
+      background: rgba(156, 224, 194, .1);
+      color: var(--accent);
+    }
+
+    .control-button:focus-visible,
+    .page-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .control-button:disabled {
+      opacity: .38;
+      cursor: not-allowed;
+    }
+
+    .page-status {
+      flex: 1;
+      max-width: 230px;
+      text-align: center;
+    }
+
+    .page-count {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
       font-size: .72rem;
       letter-spacing: .12em;
     }
 
-    .card-back .flip-hint { color: #7a6742; }
+    .progress-track {
+      height: 2px;
+      overflow: hidden;
+      background: rgba(224, 240, 231, .16);
+    }
 
-    .quote {
-      padding: 78px 24px 84px;
-      border-top: 1px solid rgba(245, 238, 223, .12);
-      background: rgba(7, 18, 15, .28);
+    .progress-value {
+      width: 20%;
+      height: 100%;
+      background: var(--accent);
+      transition: width .3s ease;
+    }
+
+    .keyboard-note {
+      margin: 20px 0 0;
+      color: #879895;
+      font-size: .72rem;
       text-align: center;
-    }
-
-    .quote blockquote {
-      max-width: 720px;
-      margin: 0 auto 18px;
-      font-family: var(--serif);
-      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
-      font-weight: 400;
-      line-height: 1.8;
-      letter-spacing: .05em;
-    }
-
-    .quote p {
-      margin-bottom: 0;
-      color: var(--gold);
-      font-size: .75rem;
-      letter-spacing: .18em;
     }
 
     footer {
-      padding: 24px;
-      color: rgba(197, 198, 184, .72);
+      padding: 25px 20px 30px;
+      border-top: 1px solid var(--line);
+      color: #879895;
       font-size: .72rem;
-      letter-spacing: .08em;
+      letter-spacing: .05em;
       text-align: center;
     }
 
-    @media (max-width: 760px) {
-      .topbar { width: min(100% - 36px, 1120px); }
-      .topbar nav { gap: 16px; }
-      .hero { min-height: 490px; padding-top: 78px; }
-      .card-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; gap: 18px; }
-      .cards-section { padding-bottom: 80px; }
-      .card-face, .card-inner { min-height: 340px; }
-    }
-
-    @media (max-width: 460px) {
-      .topbar { align-items: flex-start; }
-      .brand { font-size: .7rem; }
-      .topbar nav { gap: 12px; font-size: .72rem; }
-      .hero { min-height: 450px; }
-      .hero p { font-size: .9rem; }
-      .intro { font-size: .92rem; }
+    @media (max-width: 600px) {
+      .topbar { width: calc(100% - 36px); min-height: 70px; }
+      .topbar-note { max-width: 125px; text-align: right; line-height: 1.6; }
+      main { width: calc(100% - 32px); padding-top: 48px; }
+      .intro { margin-bottom: 22px; }
+      .page-card, .card-inner { min-height: 460px; }
+      .card-face { padding: 25px 24px; }
+      .card-content { padding: 14px 0; }
+      .card-back ul { gap: 10px; font-size: .86rem; }
+      .page-controls { gap: 8px; }
+      .control-button { min-height: 42px; padding: 0 12px; font-size: .74rem; }
+      .page-status { max-width: 120px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="冬日聖誕首頁">
+    <a class="brand" href="#" aria-label="一起做好專案，回到首頁">
       <span class="brand-mark" aria-hidden="true">✳</span>
-      <span>冬日聖誕・節日誌</span>
+      <span>一起做好專案</span>
     </a>
-    <nav aria-label="主要導覽">
-      <a href="#story">節日故事</a>
-      <a href="#traditions">聖誕時光</a>
-      <a href="#wish">冬日祝福</a>
-    </nav>
+    <span class="topbar-note">AI 助理使用指南</span>
   </header>
 
   <main>
-    <section class="hero" id="story">
-      <div class="hero-content">
-        <div class="eyebrow">A season of wonder &amp; warmth</div>
-        <h1>聖誕節</h1>
-        <p>當冬夜亮起一盞盞燈火，<br>世界也多了一個分享溫暖的理由。</p>
-        <a class="hero-link" href="#traditions">展開冬日旅程 <span aria-hidden="true">↓</span></a>
-      </div>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">YOUR AI PAIRING PARTNER</div>
+      <h1 id="page-title">你好，我是你的 AI 助理</h1>
+      <p>從理解程式到整理網站，翻開卡片看看我們可以如何合作。</p>
     </section>
 
-    <p class="intro">
-      每年 <strong>12 月 25 日</strong>，許多人以歡聚、音樂與祝福迎接聖誕節。
-      它源自基督教紀念耶穌誕生的節日，也逐漸成為跨越地域的冬日慶典，
-      提醒人們珍惜相聚，並把善意送給身邊的人。
-    </p>
-
-    <section class="cards-section" id="traditions">
-      <div class="section-heading">
-        <div class="eyebrow">Little things, lasting memories</div>
-        <h2>翻開聖誕的故事</h2>
-        <p>將滑鼠移到卡片上，或使用鍵盤聚焦，探索節日裡的小小心意。</p>
-      </div>
-
-      <div class="card-grid">
-        <article class="flip-card" tabindex="0" role="button" aria-label="聖誕樹卡片，聚焦或點擊翻面">
-          <div class="card-inner">
-            <div class="card-face card-front">
-              <div>
-                <div class="card-topline"><span>01 / SYMBOL</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">🎄</div>
-                <h3>常青的祝願</h3>
-                <p>一棵掛滿燈飾的樹，為漫長冬夜添上一抹綠意。</p>
-              </div>
-              <span class="flip-hint">翻開卡片　↗</span>
+    <section class="book" aria-label="AI 助理與網站維護指南">
+      <article class="page-card" tabindex="0" role="button" aria-pressed="false"
+        aria-label="第 1 頁：認識我。按 Enter 或空白鍵翻開卡片。">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-topline"><span>01 / ABOUT ME</span><span>✦</span></div>
+            <div class="card-content">
+              <div class="card-icon" aria-hidden="true">✳</div>
+              <h2>我是誰？</h2>
+              <p>我是透過 Copilot SDK 在 VS Code 中協助你的 AI 助理。我會根據你的目標理解專案、整理思路，並在需要時直接協助修改程式碼。</p>
             </div>
-            <div class="card-face card-back">
-              <div>
-                <div class="card-topline"><span>THE CHRISTMAS TREE</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">✨</div>
-                <h3>生命與希望</h3>
-                <p>常綠的枝葉象徵生命力。人們以星星、燈串與飾物妝點樹梢，也把對新一年的期待掛在其中。</p>
-              </div>
-              <span class="flip-hint">願希望常在　✧</span>
-            </div>
+            <span class="flip-hint">翻開看看　↗</span>
           </div>
-        </article>
-
-        <article class="flip-card" tabindex="0" role="button" aria-label="交換禮物卡片，聚焦或點擊翻面">
-          <div class="card-inner">
-            <div class="card-face card-front">
-              <div>
-                <div class="card-topline"><span>02 / TRADITION</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">🎁</div>
-                <h3>心意的交換</h3>
-                <p>拆開禮物的那一刻，最珍貴的是藏在裡面的心意。</p>
-              </div>
-              <span class="flip-hint">翻開卡片　↗</span>
+          <div class="card-face card-back" aria-hidden="true">
+            <div class="card-topline"><span>HOW I HELP</span><span>✦</span></div>
+            <div class="card-content">
+              <h2>一起把想法落地</h2>
+              <ul>
+                <li>先讀懂現有檔案與專案慣例，再提出精準修改。</li>
+                <li>用清楚的說明、範例或程式碼，回答你的問題。</li>
+                <li>修改後執行適當的檢查，並如實回報結果。</li>
+              </ul>
             </div>
-            <div class="card-face card-back">
-              <div>
-                <div class="card-topline"><span>GIVING WITH LOVE</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">💌</div>
-                <h3>分享喜悅</h3>
-                <p>交換禮物不必昂貴，一張親手寫的卡片、一頓晚餐，或一句真誠的問候，都能成為暖心的節日記憶。</p>
-              </div>
-              <span class="flip-hint">把溫暖送出去　✧</span>
-            </div>
+            <span class="flip-hint">再翻回正面　↙</span>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="flip-card" tabindex="0" role="button" aria-label="聖誕餐桌卡片，聚焦或點擊翻面">
-          <div class="card-inner">
-            <div class="card-face card-front">
-              <div>
-                <div class="card-topline"><span>03 / TOGETHER</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">🕯️</div>
-                <h3>圍桌的時光</h3>
-                <p>燭光、佳餚與熟悉的笑聲，讓團聚成為冬天的風景。</p>
-              </div>
-              <span class="flip-hint">翻開卡片　↗</span>
+      <article class="page-card" tabindex="0" role="button" aria-pressed="false"
+        aria-label="第 2 頁：我能協助的事。按 Enter 或空白鍵翻開卡片。" hidden>
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-topline"><span>02 / WHAT I DO</span><span>✦</span></div>
+            <div class="card-content">
+              <div class="card-icon" aria-hidden="true">⌘</div>
+              <h2>我能協助哪些事？</h2>
+              <p>無論是新功能、錯誤排查，或理解陌生程式碼，都可以從描述你想完成的結果開始。</p>
             </div>
-            <div class="card-face card-back">
-              <div>
-                <div class="card-topline"><span>GATHER AROUND</span><span>✦</span></div>
-                <div class="card-icon" aria-hidden="true">🍊</div>
-                <h3>一起就是節日</h3>
-                <p>不同地方有不同的聖誕餐桌與習俗。無論分享火雞、甜點或一杯熱飲，重要的是和在乎的人好好相聚。</p>
-              </div>
-              <span class="flip-hint">珍惜此刻相伴　✧</span>
-            </div>
+            <span class="flip-hint">翻開看看　↗</span>
           </div>
-        </article>
-      </div>
+          <div class="card-face card-back" aria-hidden="true">
+            <div class="card-topline"><span>FROM IDEA TO CHECK</span><span>✦</span></div>
+            <div class="card-content">
+              <h2>從想法到驗證</h2>
+              <ul>
+                <li>建立或調整網頁、元件、樣式與互動功能。</li>
+                <li>追查錯誤原因、修正程式，並解釋改動內容。</li>
+                <li>整理文件、檢視差異、協助 GitHub 工作流程。</li>
+                <li>依專案既有的測試、建置與 lint 指令驗證修改。</li>
+              </ul>
+            </div>
+            <span class="flip-hint">說明你要達成的目標　✧</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="page-card" tabindex="0" role="button" aria-pressed="false"
+        aria-label="第 3 頁：維護專案檔案。按 Enter 或空白鍵翻開卡片。" hidden>
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-topline"><span>03 / FILE CARE</span><span>✦</span></div>
+            <div class="card-content">
+              <div class="card-icon" aria-hidden="true">▤</div>
+              <h2>如何維護專案檔案？</h2>
+              <p>先了解檔案各自的責任，再做小而清楚的修改。好維護的專案，從可讀、可追蹤開始。</p>
+            </div>
+            <span class="flip-hint">翻開看看　↗</span>
+          </div>
+          <div class="card-face card-back" aria-hidden="true">
+            <div class="card-topline"><span>KEEP IT ORGANIZED</span><span>✦</span></div>
+            <div class="card-content">
+              <h2>檔案整理小習慣</h2>
+              <ul>
+                <li>按用途分層：頁面、樣式、腳本、圖片與文件各就各位。</li>
+                <li>沿用既有命名、格式與共用元件，避免重複內容。</li>
+                <li>移除檔案前先搜尋引用，避免連結或功能失效。</li>
+                <li>讓修改範圍聚焦；重要設定與相依套件要謹慎更動。</li>
+              </ul>
+            </div>
+            <span class="flip-hint">先讀，再改，再檢查　✧</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="page-card" tabindex="0" role="button" aria-pressed="false"
+        aria-label="第 4 頁：維護網站。按 Enter 或空白鍵翻開卡片。" hidden>
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-topline"><span>04 / WEBSITE CARE</span><span>✦</span></div>
+            <div class="card-content">
+              <div class="card-icon" aria-hidden="true">◎</div>
+              <h2>如何維護網站？</h2>
+              <p>網站不只要看起來好，也要在不同裝置正常運作，內容清楚，連結可靠。</p>
+            </div>
+            <span class="flip-hint">翻開看看　↗</span>
+          </div>
+          <div class="card-face card-back" aria-hidden="true">
+            <div class="card-topline"><span>READY TO PUBLISH</span><span>✦</span></div>
+            <div class="card-content">
+              <h2>更新與發布前檢查</h2>
+              <ul>
+                <li>確認 HTML 結構、標題、連結與替代文字完整。</li>
+                <li>檢查桌機與手機版面、鍵盤操作和文字可讀性。</li>
+                <li>修改後測試互動，並執行專案提供的建置或測試。</li>
+                <li>確認網站使用的託管平台與發布流程，再部署最新版本。</li>
+              </ul>
+            </div>
+            <span class="flip-hint">測試通過，再發布　✧</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="page-card" tabindex="0" role="button" aria-pressed="false"
+        aria-label="第 5 頁：合作流程。按 Enter 或空白鍵翻開卡片。" hidden>
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-topline"><span>05 / WORK TOGETHER</span><span>✦</span></div>
+            <div class="card-content">
+              <div class="card-icon" aria-hidden="true">↗</div>
+              <h2>怎麼開始合作？</h2>
+              <p>告訴我你想改什麼、遇到什麼狀況，以及完成時應該看到什麼結果。</p>
+            </div>
+            <span class="flip-hint">翻開看看　↗</span>
+          </div>
+          <div class="card-face card-back" aria-hidden="true">
+            <div class="card-topline"><span>A CLEARER REQUEST</span><span>✦</span></div>
+            <div class="card-content">
+              <h2>一個好用的需求範例</h2>
+              <ul>
+                <li>目標：首頁要新增一個聯絡我們的區塊。</li>
+                <li>範圍：沿用目前的配色和版面，不改其他頁面。</li>
+                <li>完成條件：手機也能閱讀，按鈕可以開啟電子郵件。</li>
+                <li>我會檢查相關檔案、完成修改，並回報驗證結果。</li>
+              </ul>
+            </div>
+            <span class="flip-hint">準備好了，就告訴我　✧</span>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section class="quote" id="wish">
-      <blockquote>「願這個冬天，你所珍惜的人都在身旁，<br>而你的心裡一直有光。」</blockquote>
-      <p>MERRY CHRISTMAS &amp; HAPPY NEW YEAR</p>
-    </section>
+    <nav class="page-controls" aria-label="卡片翻頁控制">
+      <button class="control-button" id="previous-page" type="button" aria-label="上一頁">
+        <span aria-hidden="true">←</span> 上一頁
+      </button>
+      <div class="page-status" aria-live="polite">
+        <span class="page-count" id="page-count">01 / 05</span>
+        <div class="progress-track" role="progressbar" aria-label="閱讀進度"
+          aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+          <div class="progress-value" id="progress-value"></div>
+        </div>
+      </div>
+      <button class="control-button" id="next-page" type="button" aria-label="下一頁">
+        下一頁 <span aria-hidden="true">→</span>
+      </button>
+    </nav>
+    <p class="keyboard-note">點擊卡片翻面・使用左右方向鍵翻頁・按 Esc 翻回正面</p>
   </main>
 
-  <footer>願每一份善意，都成為冬日裡的一盞燈。</footer>
+  <footer>清楚的目標、仔細的檢查，讓每次更新都更安心。</footer>
+
   <script>
-    document.querySelectorAll(".flip-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        card.classList.toggle("is-flipped");
+    const pages = Array.from(document.querySelectorAll(".page-card"));
+    const previousButton = document.querySelector("#previous-page");
+    const nextButton = document.querySelector("#next-page");
+    const pageCount = document.querySelector("#page-count");
+    const progressTrack = document.querySelector(".progress-track");
+    const progressValue = document.querySelector("#progress-value");
+    let currentPage = 0;
+
+    function showPage(index) {
+      currentPage = Math.max(0, Math.min(index, pages.length - 1));
+
+      pages.forEach((page, pageIndex) => {
+        const isCurrent = pageIndex === currentPage;
+        page.hidden = !isCurrent;
+        page.classList.remove("is-flipped");
+        page.setAttribute("aria-pressed", "false");
+        page.setAttribute(
+          "aria-label",
+          `第 ${pageIndex + 1} 頁${isCurrent ? "" : "（目前未顯示）"}。按 Enter 或空白鍵翻開卡片。`
+        );
+        page.querySelector(".card-front").setAttribute("aria-hidden", String(!isCurrent));
+        page.querySelector(".card-back").setAttribute("aria-hidden", "true");
       });
-      card.addEventListener("keydown", (event) => {
+
+      const pageNumber = currentPage + 1;
+      pageCount.textContent = `${String(pageNumber).padStart(2, "0")} / ${String(pages.length).padStart(2, "0")}`;
+      progressTrack.setAttribute("aria-valuenow", String(pageNumber));
+      progressValue.style.width = `${(pageNumber / pages.length) * 100}%`;
+      previousButton.disabled = currentPage === 0;
+      nextButton.disabled = currentPage === pages.length - 1;
+    }
+
+    function flipPage(page) {
+      const isFlipped = page.classList.toggle("is-flipped");
+      page.setAttribute("aria-pressed", String(isFlipped));
+      page.querySelector(".card-front").setAttribute("aria-hidden", String(isFlipped));
+      page.querySelector(".card-back").setAttribute("aria-hidden", String(!isFlipped));
+    }
+
+    pages.forEach((page) => {
+      page.addEventListener("click", (event) => {
+        if (event.target.closest("button")) return;
+        flipPage(page);
+      });
+
+      page.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          card.classList.toggle("is-flipped");
+          flipPage(page);
         }
       });
     });
+
+    previousButton.addEventListener("click", () => showPage(currentPage - 1));
+    nextButton.addEventListener("click", () => showPage(currentPage + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.target.closest("button, a")) return;
+      if (event.key === "ArrowLeft") showPage(currentPage - 1);
+      if (event.key === "ArrowRight") showPage(currentPage + 1);
+      if (event.key === "Escape") {
+        const activePage = pages[currentPage];
+        activePage.classList.remove("is-flipped");
+        activePage.setAttribute("aria-pressed", "false");
+        activePage.querySelector(".card-front").setAttribute("aria-hidden", "false");
+        activePage.querySelector(".card-back").setAttribute("aria-hidden", "true");
+      }
+    });
+
+    showPage(0);
   </script>
 </body>
 </html>
